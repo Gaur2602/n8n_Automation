@@ -1,0 +1,171 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -64
+      ],
+      "id": "5dcb9073-19e4-4f34-9231-e92d9dc876f8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        -64
+      ],
+      "id": "2fe2bb4b-f69b-4c28-ab36-b06446248237",
+      "name": "When chat message received",
+      "webhookId": "51cd0000-8584-4e08-91a8-d3bc093c289d"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        48,
+        -64
+      ],
+      "id": "26ff3aad-d4b0-4347-a52d-8016c740b61e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-3.5-turbo",
+          "mode": "list",
+          "cachedResultName": "gpt-3.5-turbo"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -96,
+        144
+      ],
+      "id": "64b40a92-3e53-4b22-88eb-68c3bf3e8709",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "fWAVywlyOKmci4cB",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        144
+      ],
+      "id": "27421895-f5cd-4199-b225-4fdd25c6f074",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "gaurav9sinha@gmail.com",
+        "subject": "Hello from n8n",
+        "message": "sending from n8n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        144
+      ],
+      "id": "1a56d161-a39c-49f8-a809-a8aa8f7a5b56",
+      "name": "Send a message in Gmail",
+      "webhookId": "dbd651e4-49e9-4bf5-9178-d4b3772e63d8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VC43cOvDhcuejTkp",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5e5cb18d-d065-43ba-827a-7ec0d708eb2e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cdaa60c8f4c50b8d4f1ce6ef978f36e1dc970a40926b16f83dafa3c178591eca"
+  },
+  "id": "IKXgdMv2t7IuB8hD",
+  "tags": []
+}
